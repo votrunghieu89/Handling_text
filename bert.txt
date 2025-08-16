@@ -1,0 +1,148 @@
+1. BERT và các biến thể trực tiếp
+
+RoBERTa: BERT cải tiến về cách training (masking tốt hơn, dùng nhiều dữ liệu hơn).
+
+DistilBERT: BERT rút gọn, nhẹ hơn nhưng vẫn giữ đại diện ngôn ngữ tốt.
+
+ALBERT: BERT tối ưu về tham số, dùng shared weights, training nhanh hơn.
+
+TinyBERT / MobileBERT: BERT nhỏ, dùng cho mobile/inference nhanh.
+
+2. Biến thể cho multi-task / sequence processing
+
+BERT for Sequence Classification: thêm dense layer cho phân loại (như CV review).
+
+BERT for Question Answering: output start/end token (SQuAD).
+
+BERT for Token Classification: cho NER, POS tagging.
+
+3. Các mô hình Transformer nâng cao dựa trên BERT / Transformer
+
+XLNet
+
+Dựa trên Transformer-XL, cải thiện BERT bằng permutation language modeling.
+
+Xử lý dependency dài tốt hơn.
+
+Electra
+
+Dùng discriminator/generator thay vì masked LM → train nhanh và hiệu quả hơn.
+
+GPT (Generative Pre-trained Transformer)
+
+Dựa trên Transformer decoder, sinh văn bản tự do.
+
+BERT là encoder; GPT là decoder.
+
+T5 (Text-to-Text Transfer Transformer)
+
+Biến mọi task NLP thành dạng text-to-text.
+
+Encoder-decoder, BERT là encoder backbone conceptually.
+
+DeBERTa (Decoding-enhanced BERT with disentangled attention)
+
+Cải thiện attention và embedding, tốt hơn BERT cho nhiều task.
+
+Sentence-BERT (SBERT)
+
+BERT fine-tune với siamese network để tính similarity giữa câu/CV và JD.
+
+LayoutLM / LayoutLMv3
+
+BERT kết hợp layout thông tin từ PDF/DOCX → rất phù hợp CV/Resume processing.
+
+4. Tóm tắt theo mục đích
+Mục đích	Model
+Lightweight / nhanh	DistilBERT, TinyBERT, MobileBERT
+Multi-task / classification	BERT, RoBERTa, ALBERT, DeBERTa
+Sequence similarity	Sentence-BERT
+Structured document (PDF, CV)	LayoutLM, LayoutLMv3
+Text generation	GPT, T5
+
+
+Transformer (BERT/RoBERTa/SBERT) để hiểu ngữ nghĩa CV và JD.
+
+NER model (spaCy hoặc BERT-NER) để bóc tách skill/framework cụ thể → dùng rule hoặc ML so khớp skill.
+
+Regression head để tính score 0–100.
+
+
+B1 – Input & Preprocessing
+
+Người dùng upload CV (PDF, DOCX, hoặc text).
+
+Người dùng nhập JD (Job Description).
+
+Chuyển đổi định dạng:
+
+Dùng pdfminer hoặc docx2txt để convert sang text.
+
+Làm sạch dữ liệu: loại bỏ ký tự đặc biệt, định dạng, email, số điện thoại.
+
+Tách câu & tokenization:
+
+Sử dụng tokenizer của mô hình transformer (BERT/RoBERTa/SBERT).
+
+B2 – Semantic Understanding (Transformer)
+
+Model: BERT / RoBERTa / SBERT.
+
+Nhiệm vụ:
+
+Tạo vector embedding cho CV.
+
+Tạo vector embedding cho JD.
+
+Kết quả: vector biểu diễn ngữ nghĩa → giúp so sánh mức độ phù hợp nội dung tổng thể.
+
+B3 – Skill Extraction (NER)
+
+Model: NER (spaCy NER hoặc BERT-NER fine-tuned).
+
+Nhiệm vụ:
+
+Bóc tách kỹ năng, framework, ngôn ngữ lập trình từ CV.
+
+Bóc tách yêu cầu kỹ năng từ JD.
+
+So khớp framework với ngôn ngữ:
+
+Ví dụ: React → JavaScript, Spring → Java, Laravel → PHP.
+
+Mapping dựa trên bảng kiến thức domain hoặc dữ liệu huấn luyện.
+
+Kết quả: Danh sách kỹ năng CV có vs JD yêu cầu.
+
+B4 – Scoring (Regression Head)
+
+Input:
+
+Độ tương đồng ngữ nghĩa (cosine similarity) giữa CV và JD từ B2.
+
+Tỉ lệ kỹ năng khớp từ B3.
+
+Model: Regression Head (MLP hoặc Linear Regression) → fine-tuned.
+
+Output: Điểm từ 0–100.
+
+Công thức gợi ý:
+
+Score = α * semantic_similarity + β * skill_match_rate
+
+
+(α, β được học từ dữ liệu training)
+
+B5 – Output & Visualization
+
+Hiển thị điểm 0–100.
+
+Highlight kỹ năng phù hợp và thiếu.
+
+Gợi ý cải thiện CV theo JD.
+
+Nếu bạn muốn độ chính xác cao khi hiểu & bóc tách skill/framework rồi mới tạo phản hồi → BERT + GPT.
+
+Nếu bạn muốn nhanh gọn và pipeline nhẹ hơn → T5/BART.
+
+Nếu muốn linh hoạt và không ngại tài nguyên → chỉ dùng một model decoder lớn.
