@@ -1,0 +1,31 @@
+Neuron là tập hợp của hàm tuyến tính và hàm phi tuyến
+Input layer -> hidden layer -> multiple hidden layer -> ouput layer
+
+1. Fully connected layer: tap hợp của nhiều mạng Neuron, 1 neuron của layer này kết nối vs toàn bộ neuron của laye trc
+ -> dễ gây ra overfitting, tốn tài nguyên, không phù hợp vs dữ liệu có cấu trúc, nằm ở tâng cuôi cùng
+
+ 2. Convolutional layer(phù hop vs dữ liệu có cầu trúc ko gian như ảnh, video): có thể phát hiện các đặc trưng cục bộ, tiê kiệm tham số, tính bất biến đối với vị trí, thường nằm ở các layer đầu tiên
+
+ 3. Pooling layer: trich xuat các đac trưng bổi bật nhất bằng max pooling, giảm tham số dầu vào cho các layer sau (thường xuất hiện xen kẽ giữa các Convolutional layer
+
+ 4. Activation layer; Tìm hiểu kĩ vì nó giúp giải quyết những  vấn đề phức tạp
+
+ 5. Normalization layer
+
+ 6. Dropout layer
+
+
+
+ Các kieens trúc
+  Single - layer : input -> output
+  Convolutional Neuron network: Sd convolutional layer, pooling và fully connected
+  Recurrent Neural network: Sd cho xử lis ngôn ngu tư nhien
+  Transformer
+
+
+  Mô hình	Loại Attention	Ý tưởng
+SENet (Squeeze-and-Excitation Network)	Channel Attention	Học trọng số cho từng kênh (feature map) để kênh quan trọng được nhấn mạnh hơn.
+CBAM (Convolutional Block Attention Module)	Channel + Spatial Attention	Học trọng số cả theo kênh và theo không gian (pixel).
+BAM (Bottleneck Attention Module)	Channel + Spatial Attention	Chèn attention vào các bottleneck layer của ResNet/DenseNet.
+Non-local Neural Networks	Self-Attention	Cho phép mỗi vị trí ảnh tương tác với mọi vị trí khác, giống cơ chế trong Transformer.
+ConViT	Hybrid (CNN + Transformer)	Bắt đầu bằng Convolution để trích xuất đặc trưng cục bộ, sau đó dùng Attention để học quan hệ toàn cục.
